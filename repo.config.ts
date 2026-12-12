@@ -1,7 +1,7 @@
 import { defineRepo } from 'rvlib-shipkit'
 
 export default defineRepo({
-    identity: { colorLight: '#531da5', colorDark: '#a274e7' },
+    identity: { colorLight: '#13807f', colorDark: '#3fb8b5' },
     name: 'CushyStudio',
     visibility: 'public',
     venues: [], // e.g. ['itch', 'steam'], selects which .shipkit/<venue>/ contracts are REQUIRED
