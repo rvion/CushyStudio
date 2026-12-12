@@ -113,3 +113,36 @@ src/theme/twin.css
 
 bunPlugin.cache
 bunPlugin.reload.ts
+
+# >>> shipkit gitignore policy (SK004) — managed block, edit outside only
+.shipkit/*
+!.shipkit/hooks/
+!.shipkit/identity/
+!.shipkit/assets/
+!.shipkit/comfy/
+!.shipkit/repros/
+!.shipkit/releases/
+.shipkit/plans/**/*.png
+.shipkit/plans/**/*.webp
+.shipkit/plans/**/*.jpg
+.shipkit/plans/**/*.jpeg
+.shipkit/plans/**/*.gif
+.shipkit/plans/**/*.mp4
+.shipkit/plans/**/*.mov
+.shipkit/plans/**/*.cpuprofile
+.shipkit/plans/**/*.heapsnapshot
+.shipkit/social/drafts/**/*-trailer.mp4
+.shipkit/assets/out/
+.shipkit/voice/takes/
+.shipkit/private/
+.shipkit/tmp/
+.shipkit/reviews/
+CLAUDE.local.md
+.*.tmp-*
+.comfy-ts/*
+*.loras.local.txt
+# <<< shipkit gitignore policy
+
+# shipkit wiring local to each machine: the hooks and the agent settings name its own paths
+.shipkit/hooks/
+.claude/settings.json
