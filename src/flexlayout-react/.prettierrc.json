@@ -1,3 +1,6 @@
 {
-    "printWidth": 200
+    "printWidth": 200,
+    "tabWidth": 4,
+    "semi": true,
+
 }

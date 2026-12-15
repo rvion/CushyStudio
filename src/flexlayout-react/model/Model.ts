@@ -1,22 +1,22 @@
-import { Attribute } from "../Attribute";
-import { AttributeDefinitions } from "../AttributeDefinitions";
-import { DockLocation } from "../DockLocation";
-import { DropInfo } from "../DropInfo";
-import { Rect } from "../Rect";
-import { Action } from "./Action";
-import { Actions } from "./Actions";
-import { BorderNode } from "./BorderNode";
-import { BorderSet } from "./BorderSet";
-import { IDraggable } from "./IDraggable";
-import { IDropTarget } from "./IDropTarget";
-import { IJsonModel, IJsonPopout, ITabSetAttributes } from "./IJsonModel";
-import { Node } from "./Node";
-import { RowNode } from "./RowNode";
-import { TabNode } from "./TabNode";
-import { TabSetNode } from "./TabSetNode";
-import { randomUUID } from "./Utils";
-import { LayoutWindow } from "./LayoutWindow";
-import { NOTNULL } from "../NOTNULL";
+import { Attribute } from '../Attribute'
+import { AttributeDefinitions } from '../AttributeDefinitions'
+import { DockLocation } from '../DockLocation'
+import { DropInfo } from '../DropInfo'
+import { NOTNULL } from '../NOTNULL'
+import { Rect } from '../Rect'
+import { Action } from './Action'
+import { Actions } from './Actions'
+import { BorderNode } from './BorderNode'
+import { BorderSet } from './BorderSet'
+import { IDraggable } from './IDraggable'
+import { IDropTarget } from './IDropTarget'
+import { IJsonModel, IJsonPopout, ITabSetAttributes } from './IJsonModel'
+import { LayoutWindow } from './LayoutWindow'
+import { Node } from './Node'
+import { RowNode } from './RowNode'
+import { TabNode } from './TabNode'
+import { TabSetNode } from './TabSetNode'
+import { randomUUID } from './Utils'
 
 /** @internal */
 export const DefaultMin = 0;
@@ -70,6 +70,7 @@ export class Model {
      * @returns added Node for Actions.addNode, windowId for createWindow
      */
     doAction(action: Action): any {
+        console.log(`[🔴] ${JSON.stringify(action)}`)
         let returnVal = undefined;
         // console.log(action);
         switch (action.type) {

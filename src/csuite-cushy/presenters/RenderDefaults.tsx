@@ -1,6 +1,5 @@
 import type { Field_group } from '../../csuite/fields/group/FieldGroup'
 import type { SelectKey } from '../../csuite/fields/selectOne/SelectOneKey'
-import type { Field } from '../../csuite/model/Field'
 import type { RenderProps, RenderPropsFlat } from './RenderProps'
 
 import { runInAction } from 'mobx'
@@ -21,6 +20,7 @@ import { WidgetMenuUI } from '../../csuite/form/WidgetMenu'
 import { WidgetSingleLineSummaryUI } from '../../csuite/form/WidgetSingleLineSummaryUI'
 import { WidgetToggleUI } from '../../csuite/form/WidgetToggleUI'
 import { WidgetUndoChangesButtonUI } from '../../csuite/form/WidgetUndoChangesButtonUI'
+import { Field } from '../../csuite/model/Field'
 import { RevealUI } from '../../csuite/reveal/RevealUI'
 import { FieldSelector } from '../../csuite/selector/selector'
 import { WidgetErrorsUI } from '../catalog/Errors/WidgetErrorsUI'
@@ -132,7 +132,11 @@ function resetDefaultRules() {
    // '@list:has(.@group.{@image & {name | title}@string})'
 
    r<Z.FList<Z.Record<{ enabled: Z.Bool; name: Z.String; prompt: Z.Prompt }>>>(
-      '@list:has(.@group:has(.enabled@bool):has(.name@str):has(.prompt@prompt))',
+      `@list:has(
+         .@group:has(.enabled@bool)
+                :has(.name@str)
+                :has(.prompt@prompt)
+      )`,
       {
          rules: (f, set) => {
             set('&.@group.enabled', { Shell: null })

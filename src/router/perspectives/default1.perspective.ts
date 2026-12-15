@@ -9,6 +9,15 @@ export function getDefaultPerspective(p: PerspectiveHelper): IJsonModel {
          type: 'row',
          children: [
             {
+               type: 'row',
+               id: 'left',
+               children: [
+                  p.borderTabsetTab({ id: 'lg101', panelName: 'Gallery', props: { uid: 101 } }),
+                  p.borderTabsetTab({ id: 'lg102', panelName: 'Gallery', props: { uid: 102 } }),
+                  p.borderTabsetTab({ id: 'lg103', panelName: 'Gallery', props: { uid: 103 } }),
+               ],
+            },
+            {
                type: 'tabset',
                minWidth: 150,
                minHeight: 150,

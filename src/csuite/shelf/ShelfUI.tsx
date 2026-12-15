@@ -52,6 +52,7 @@ export const BasicShelfUI = observerWC(
             }}
             // tw is always overridable because of the magic in src/csuite/custom-jsx/jsx-dev-runtime.js
             tw={[
+               '🔘BasicShelfUI',
                // Feels hacky, makes sure the resize handle takes up the whole screen when dragging to not cause cursor flickering.
                !uist.dragging && 'relative',
                'flex-none',
@@ -61,6 +62,7 @@ export const BasicShelfUI = observerWC(
          >
             <div //Resize Handle Area
                tw={[
+                  'hover:bg-red-700',
                   'absolute select-none',
                   uist.dragging && '!left-0 !top-0',
                   isHorizontal ? 'hover:cursor-ew-resize' : 'hover:cursor-ns-resize',

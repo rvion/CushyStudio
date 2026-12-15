@@ -1,18 +1,20 @@
-import * as React from "react";
-import { I18nLabel } from "../I18nLabel";
-import { Actions } from "../model/Actions";
-import { TabNode } from "../model/TabNode";
-import { TabSetNode } from "../model/TabSetNode";
-import { showPopup } from "./PopupMenu";
-import { LayoutInternal, ITabSetRenderValues } from "./Layout";
-import { TabButton } from "./TabButton";
-import { useTabOverflow } from "./TabOverflowHook";
-import { Orientation } from "../Orientation";
-import { CLASSES } from "../Types";
-import { isAuxMouseEvent } from "./Utils";
-import { createPortal } from "react-dom";
-import { Rect } from "../Rect";
-import { NOTNULL } from "../NOTNULL";
+import type { TabNode } from '../model/TabNode'
+import type { TabSetNode } from '../model/TabSetNode'
+import type { ITabSetRenderValues, LayoutInternal } from './Layout'
+
+import * as React from 'react'
+import { createPortal } from 'react-dom'
+
+import { I18nLabel } from '../I18nLabel'
+import { Actions } from '../model/Actions'
+import { NOTNULL } from '../NOTNULL'
+import { Orientation } from '../Orientation'
+import { Rect } from '../Rect'
+import { CLASSES } from '../Types'
+import { showPopup } from './PopupMenu'
+import { TabButton } from './TabButton'
+import { useTabOverflow } from './TabOverflowHook'
+import { isAuxMouseEvent } from './Utils'
 
 /** @internal */
 export interface ITabSetProps {

@@ -50,36 +50,39 @@ export type PanelPlacement =
     /** prefer the biggest existing tabset with similar content */
     | 'biggest-similar'
 
+type RowId = string
+type TabId = string
 type TabsetID = string
-type PerspectiveDataForSelect = {
-   label: string
-   value: string
-}
 
 export class CushyLayoutManager {
    /** the current Flexlayout Model, holding the position of all panels */
    model!: FlexLayoutModel
-
-   setSingleTabStretch(value: boolean): void {
-      const action = Actions.updateModelAttributes({
-         tabSetEnableSingleTabStretch: value,
-      })
-      this.model.doAction(action)
-   }
+   layoutRef: RefObject<FL.Layout | null> = createRef<Layout>()
+   currentTabSet: Maybe<FL.TabSetNode> = null
+   currentTab: Maybe<FL.Node> = null
+   currentTabID: Maybe<string> = null
+   perspective: PerspectiveL
 
    /**
     * Useful to properly force react component to refresh when switching
     * between different perspectives
     */
    private modelKey: number = 0
+
+   // #region CONFIG
+   /** quickly enable sing */
+   setSingleTabStretch(value: boolean): void {
+      const action = Actions.updateModelAttributes({ tabSetEnableSingleTabStretch: value })
+      this.model.doAction(action)
+   }
+
    private setModel(model: FlexLayoutModel): void {
       this.model = model
       this.modelKey++
    }
 
-   perspective: PerspectiveL
+   // #region PERPSECTIVE
    constructor(public st: STATE) {
-      // const prevLayout = st.configFile.value.layouts_v13?.default
       const PDefault = cushy.db.perspective.getOrCreateWith('default', this.makeNewPerspective_default1)
       const PCanvas = cushy.db.perspective.getOrCreateWith('canvas', this.makeNewPerspective_canvas)
       const PEmpty = cushy.db.perspective.getOrCreateWith('empty', this.makeNewPerspective_empty)
@@ -106,6 +109,58 @@ export class CushyLayoutManager {
       return tse
    }
 
+   hideRowById(rowId: RowId): void {
+      const row = this.getRowNodeById(rowId)
+      if (row == null) return
+
+      const prevWeight = row.getWeight()
+      // this.updateRowAttributesById(rowId, { weight: prevWeight == 0 ? 50 : 0 })
+      // console.log(`[🤠] FUCK`, row == null ? 'null' : row.getWeight())
+      // if (row?.getWeight() === 0) this.updateRowAttributesById(rowId, { weight: 500 })
+      // else this.updateRowAttributesById(rowId, { weight: 0 })
+      const prevWeights: number[] = row
+         ?.getParent()
+         ?.getChildren()
+         .map((i) => i.getWeight())
+
+      const ix = row?.getParent()?.getChildren().indexOf(row)
+      // const nextWeights = prevWeights?.map((w, i) => (i === ix ? 0 : w))
+      const nextWeights =
+         prevWeight == 0
+            ? prevWeights?.map((w, i) => (i === ix ? 300 : w))
+            : prevWeights?.map((w, i) => (i === ix ? 0 : w))
+      // console.log(`[🤠] FUCK 1`, row == null ? 'null' : row.getWeight())
+      // console.log(`[🤠] FUCK 2`, prevWeights)
+      // console.log(`[🤠] FUCK 3`, nextWeights)
+
+      this.do((a) => a.adjustWeights(row?.getParent()?.getId(), nextWeights))
+      // console.log(
+      //    `[UUU] `,
+      //    row
+      //       ?.getChildren()
+      //       .map((i) => `${i.getType()}=${i?.getWeight()}`)
+      //       .join('+'),
+      //    row
+      //       ?.getParent()
+      //       ?.getChildren()
+      //       .map((i) => `${i.getType()}=${i?.getWeight()}`)
+      //       .join('+'),
+      // )
+      // this.do(a => a.adjustWeights())
+   }
+
+   updateRowAttributesById(rowId: RowId, attributes: Partial<FL.IRowAttributes>): void {
+      this.do((a) => a.updateNodeAttributes(rowId, attributes))
+   }
+
+   updateTabsetAttributesById(tabsetId: TabsetID, attributes: Partial<FL.ITabSetAttributes>): void {
+      this.do((a) => a.updateNodeAttributes(tabsetId, attributes))
+   }
+
+   updateTabAttributesById(tabId: TabId, attributes: Partial<FL.ITabAttributes>): void {
+      this.do((a) => a.updateNodeAttributes(tabId, attributes))
+   }
+
    // Tabset Size Manipulation -----------------------------------------------------------
    /** widen given tabset by given factor (default to 1.3) */
    widenTabset(tse: TabsetExt, factor = 1.3): void {
@@ -126,13 +181,8 @@ export class CushyLayoutManager {
       this.prettyPrintLayoutShape()
       const tabset = this._getTabset(tse)
       const prevWeight = tabset.getWeight()
-      this.do((a) =>
-         a.updateNodeAttributes(
-            //
-            tabset.getId(),
-            { weight: prevWeight * factor },
-         ),
-      )
+      const tabsetId = tabset.getId()
+      this.do((a) => a.updateNodeAttributes(tabsetId, { weight: prevWeight * factor }))
    }
 
    /** reset tabset size by resetting it's layout weight (default to 1) */
@@ -350,55 +400,64 @@ export class CushyLayoutManager {
       return tabSet as FL.TabSetNode
    }
 
+   getRowNodeById(rowId: TabId): Maybe<FL.RowNode> {
+      const tabNode = this.model.getNodeById(rowId)
+      if (tabNode == null) return null
+      if (tabNode.getType() !== 'row') return void console.log(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`) // prettier-ignore
+      return tabNode as FL.RowNode
+   }
+
+   getRowNodeByIdOrCrash(rowId: TabId): FL.RowNode {
+      const tabNode = this.model.getNodeById(rowId)
+      if (tabNode == null) throw new Error(`[🔴] INVARIANT VIOLATION; no row with ID ${rowId}`)
+      if (tabNode.getType() !== 'row') throw new Error(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`) // prettier-ignore
+      return tabNode as FL.RowNode
+   }
+
+   getTabNodeById(tabId: TabId): Maybe<FL.TabNode> {
+      const tabNode = this.model.getNodeById(tabId)
+      if (tabNode == null) return null
+      if (tabNode.getType() !== 'tab') return void console.log(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`) // prettier-ignore
+      return tabNode as FL.TabNode
+   }
+
+   getTabNodeByIdOrCrash(tabId: TabId): FL.TabNode {
+      const tabNode = this.model.getNodeById(tabId)
+      if (tabNode == null) throw new Error(`[🔴] INVARIANT VIOLATION; no tab with ID ${tabId}`)
+      if (tabNode.getType() !== 'tab') throw new Error(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`) // prettier-ignore
+      return tabNode as FL.TabNode
+   }
+   getTabsetNodeById(tabId: TabId): Maybe<FL.TabSetNode> {
+      const tabNode = this.model.getNodeById(tabId)
+      if (tabNode == null) return null
+      if (tabNode.getType() !== 'tabset') return void console.log(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`) // prettier-ignore
+      return tabNode as FL.TabSetNode
+   }
+
+   getTabsetNodeByIdOrCrash(tabId: TabId): FL.TabSetNode {
+      const tabNode = this.model.getNodeById(tabId)
+      if (tabNode == null) throw new Error(`[🔴] INVARIANT VIOLATION; no tabset with ID ${tabId}`)
+      if (tabNode.getType() !== 'tabset') throw new Error(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`) // prettier-ignore
+      return tabNode as FL.TabSetNode
+   }
+
    /** access hovered tab */
    get hoveredTab(): Maybe<FL.TabNode> {
       const tabNodeID = cushy.region.hoveredPanel
       if (tabNodeID == null) return null
-      const tabNode = this.model.getNodeById(tabNodeID)
-      if (tabNode == null) return null
-      if (tabNode.getType() !== 'tab')
-         console.log(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`)
-      return tabNode as FL.TabNode
+      return this.getTabNodeById(tabNodeID)
+      // const tabNode = this.model.getNodeById(tabNodeID)
+      // if (tabNode == null) return null
+      // if (tabNode.getType() !== 'tab')
+      //    console.log(`[🔴] INVARIANT VIOLATION; panelID correspond to a ${tabNode.getType()}`)
+      // return tabNode as FL.TabNode
    }
 
    // PERSPECTIVE SYSTEM --------------------------------------------------------------
-   /**
-    * currently active perspective name
-    * DO NOT UPDATE THAT MANUALLY
-    */
-   // currentPerspectiveName = 'default'
-
-   // allPerspectives: PerspectiveDataForSelect[] = [
-   //     { label: 'default', value: 'default' },
-   //     { label: 'test', value: 'test' },
-   // ]
-
-   // /**
-   //  * update the currently selected perspective to the current layout
-   //  * allow to easilly revert to this specific set of panels later
-   //  */
-   // saveCurrentPerspective(): void {
-   //     return this.saveCurrentPerspectiveAs(this.currentPerspectiveName)
-   // }
-
-   // saveCurrentPerspectiveAsDefault(): void {
-   //     return this.saveCurrentPerspectiveAs('default')
-   // }
-
-   // saveCurrentPerspectiveAs(perspectiveName: string): void {
-   //     const curr: FL.IJsonModel = this.model.toJson()
-   //     this.st.configFile.update((t) => {
-   //         t.layouts_v13 ??= {}
-   //         t.layouts_v13[perspectiveName] = curr
-   //     })
-   // }
    openPerspective(perspective: PerspectiveL): void {
       this.perspective = perspective
       const json = this.perspective.data.layout
-      if (isObservable(json)) {
-         console.log(`[💠] Layout: ❌ json is observable`)
-         // throw new Error('❌nope22❌')
-      }
+      if (isObservable(json)) console.log(`[💠] Layout: ❌ json is observable`)
       try {
          this.setModel(FlexLayoutModel.fromJson(json))
       } catch (e) {
@@ -410,9 +469,11 @@ export class CushyLayoutManager {
    makeNewPerspective_default1(): FL.IJsonModel {
       return getDefaultPerspective(perspectiveHelper)
    }
+
    makeNewPerspective_canvas(): FL.IJsonModel {
       return getCanvasPerspective(perspectiveHelper)
    }
+
    makeNewPerspective_empty(): FL.IJsonModel {
       return getEmptyPerspective(perspectiveHelper)
    }
@@ -436,7 +497,6 @@ export class CushyLayoutManager {
       }
    }
 
-   layoutRef: RefObject<FL.Layout | null> = createRef<Layout>()
    updateCurrentTab(p: Partial<FL.TabNode>): void {
       const tab = this.currentTab
       if (tab == null) return
@@ -448,14 +508,6 @@ export class CushyLayoutManager {
       const tab = node[0]
       if (tab == null) return false
       return tab.tabNode.isVisible()
-   }
-
-   currentTabSet: Maybe<FL.TabSetNode> = null
-   currentTab: Maybe<FL.Node> = null
-   currentTabID: Maybe<string> = null
-
-   private _isTabset(node: FL.Node): node is FL.TabSetNode {
-      return node.getType() === 'tabset'
    }
 
    moveActiveTabToRight = (): Trigger => {

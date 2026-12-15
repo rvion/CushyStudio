@@ -43,6 +43,7 @@ export const PlaygroundRenderUI = obs(function PlaygroundRender(p: NO_PROPS) {
             rules={(p, set) => {
                set('@number', { OnLeft: '👉', OnRight: '👈' })
                set('{title|name}@str', { Decoration: uy.wrappers.ColoredPadding.with({ bgcolor: 'red' }) })
+               set([p.bbb.title], { Body: uy.string.textarea })
                set('@list:has(.@group.{title|name}@str)', {})
                set('{sub1|sub2}', { Shell: false })
             }}
@@ -79,7 +80,7 @@ export const PlaygroundRenderUI = obs(function PlaygroundRender(p: NO_PROPS) {
 // rule<Z.FString>(['@str', { OnTop: uy.number.input }]),
 // [x.Aaa.foo!, { Decoration: <uy.wrappers.ColoredPadding /> }],
 // ['.@group', { Body: uy.group.inline }],
-// ['{description|title}@str', { Header: uy.string.textarea }],
+// ['{description|content}@str', { Header: uy.string.textarea }],
 // rule<Z.FString>(['{description|title}@str', { Header: uy.string.textarea }]),
 // rule<Z.FString>(['@str', { Header: 'markdown' }]),
 // rule<Z.FString>(['@str', { OnTop: uy.string.markdown }]),

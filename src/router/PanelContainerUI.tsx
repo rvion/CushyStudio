@@ -1,6 +1,7 @@
 import type * as FL from '../flexlayout-react'
 import type { PanelName } from './PANELS'
 
+import { isObservableProp } from 'mobx'
 import { useState } from 'react'
 
 import { ErrorBoundaryUI } from '../csuite/errors/ErrorBoundaryUI'
@@ -22,6 +23,7 @@ export const PanelContainerUI = obs(function PanelContainer(p: {
    const { panelName, panelProps, flexLayoutTabNode } = p
    const panelDef = (panels as any)[panelName]
    const panelURI = p.flexLayoutTabNode.getId()
+
    const panelState = useMemoAction(() => {
       const ps = new PanelState(flexLayoutTabNode, panelURI, panelDef)
       PanelStateByNode.set(panelURI, ps)
@@ -34,6 +36,15 @@ export const PanelContainerUI = obs(function PanelContainer(p: {
    p.flexLayoutTabNode?.setEventListener('visibility', (e: { visible: boolean }) => setVisible(e.visible))
    if (!visible) return null
    // -----------------------
+
+   const width = panelState.rect?.width ?? 0
+   if (width < 200) return <>too small</>
+   // return (
+   //    <>
+   //       {p.flexLayoutTabNode?.getRect().width} -{' '}
+   //       {isObservableProp(p.flexLayoutTabNode?.getRect(), 'width') ? '🟢' : '🔴'}
+   //    </>
+   // )
 
    // 3. get panel definition
    if (panelDef == null)

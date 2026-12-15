@@ -143,7 +143,7 @@ export interface RenderProps<out FIELD extends Field = Field> {
    // 4. Slots for shell
    // stuff you probably don't want to include
    // debug stuff
-   /* 🟣 */ DebugID?: Maybe<FC<{ field: Field }>>
+   /* 🟣 */ DebugID?: FCOrNode<UIPropsFor<FIELD>>
 
    /** @internal */
    '∂1'?: any

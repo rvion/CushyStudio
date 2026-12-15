@@ -23,6 +23,9 @@ export type FieldPattern<FIELD extends Field> =
     * (useful when value comes from a config)
     */
    | boolean
+   // TODO
+   | null
+   | undefined
 
 export type FieldPattern_Flat<FIELD extends Field> = FL_RawFieldSelector
 

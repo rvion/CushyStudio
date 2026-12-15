@@ -1,13 +1,14 @@
-import * as React from "react";
-import { Actions } from "../model/Actions";
-import { BorderNode } from "../model/BorderNode";
-import { RowNode } from "../model/RowNode";
-import { Orientation } from "../Orientation";
-import { CLASSES } from "../Types";
-import { LayoutInternal } from "./Layout";
-import { enablePointerOnIFrames, isDesktop, startDrag } from "./Utils";
-import { Rect } from "../Rect";
-import { NOTNULL } from "../NOTNULL";
+import * as React from 'react'
+
+import { Actions } from '../model/Actions'
+import { BorderNode } from '../model/BorderNode'
+import { RowNode } from '../model/RowNode'
+import { NOTNULL } from '../NOTNULL'
+import { Orientation } from '../Orientation'
+import { Rect } from '../Rect'
+import { CLASSES } from '../Types'
+import { LayoutInternal } from './Layout'
+import { enablePointerOnIFrames, isDesktop, startDrag } from './Utils'
 
 /** @internal */
 export interface ISplitterProps {
@@ -157,6 +158,7 @@ export const Splitter = (props: ISplitterProps) => {
                 } else {
                     const init = initalSizes.current;
                     const weights = node.calculateSplit(index, value, init.initialSizes, init.sum, init.startPosition);
+                    console.log(`[🔴], Actions.adjustWeights(${node.getId()}, ${weights}));`)
                     layout.doAction(Actions.adjustWeights(node.getId(), weights));
                 }
             }

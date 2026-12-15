@@ -1,20 +1,21 @@
-import { TabNode } from "./TabNode";
-import { Attribute } from "../Attribute";
-import { AttributeDefinitions } from "../AttributeDefinitions";
-import { DockLocation } from "../DockLocation";
-import { DropInfo } from "../DropInfo";
-import { Orientation } from "../Orientation";
-import { CLASSES } from "../Types";
-import { BorderNode } from "./BorderNode";
-import { IDraggable } from "./IDraggable";
-import { IDropTarget } from "./IDropTarget";
-import { IJsonRowNode } from "./IJsonModel";
-import { DefaultMax, DefaultMin, Model } from "./Model";
-import { Node } from "./Node";
-import { TabSetNode } from "./TabSetNode";
-import { canDockToWindow } from "../view/Utils";
-import { LayoutWindow } from "./LayoutWindow";
-import { NOTNULL } from "../NOTNULL";
+import type { IDraggable } from './IDraggable'
+import type { IDropTarget } from './IDropTarget'
+import type { IJsonRowNode } from './IJsonModel'
+import type { LayoutWindow } from './LayoutWindow'
+import type { TabNode } from './TabNode'
+
+import { Attribute } from '../Attribute'
+import { AttributeDefinitions } from '../AttributeDefinitions'
+import { DockLocation } from '../DockLocation'
+import { DropInfo } from '../DropInfo'
+import { NOTNULL } from '../NOTNULL'
+import { Orientation } from '../Orientation'
+import { CLASSES } from '../Types'
+import { canDockToWindow } from '../view/Utils'
+import { BorderNode } from './BorderNode'
+import { DefaultMax, DefaultMin, Model } from './Model'
+import { Node } from './Node'
+import { TabSetNode } from './TabSetNode'
 
 export class RowNode extends Node implements IDropTarget {
     static readonly TYPE = "row";
@@ -558,6 +559,10 @@ export class RowNode extends Node implements IDropTarget {
         attributeDefinitions.add("weight", 100).setType(Attribute.NUMBER).setDescription(
             `relative weight for sizing of this row in parent row`
         );
+        // attributeDefinitions.add("width", undefined).setType(Attribute.NUMBER).setDescription( `width` ); // prettier-ignore
+        // attributeDefinitions.add("height", undefined).setType(Attribute.NUMBER).setDescription( `height` ); // prettier-ignore
+        // attributeDefinitions.add("minWidth", undefined).setType(Attribute.NUMBER).setDescription( `minWidth` ); // prettier-ignore
+        // attributeDefinitions.add("minHeight", undefined).setType(Attribute.NUMBER).setDescription( `minHeight` ); // prettier-ignore
 
         return attributeDefinitions;
     }

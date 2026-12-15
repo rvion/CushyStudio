@@ -1,30 +1,26 @@
-import type { AttributeDefinitions } from "../AttributeDefinitions";
-import type { DropInfo } from "../DropInfo";
-import type { IDraggable } from "./IDraggable";
-import type { IJsonBorderNode, IJsonRowNode, IJsonTabNode, IJsonTabSetNode } from "./IJsonModel";
-import type { Model } from "./Model";
+import type { AttributeDefinitions } from '../AttributeDefinitions'
+import type { DropInfo } from '../DropInfo'
+import type { IDraggable } from './IDraggable'
+import type { IJsonBorderNode, IJsonRowNode, IJsonTabNode, IJsonTabSetNode } from './IJsonModel'
+import type { Model } from './Model'
 
-import { DockLocation } from "../DockLocation";
-import { Orientation } from "../Orientation";
-import { Rect } from "../Rect";
+import { observable } from 'mobx'
+
+import { DockLocation } from '../DockLocation'
+import { Orientation } from '../Orientation'
+import { Rect } from '../Rect'
 
 export abstract class Node {
-  /** @internal */
+
   protected model: Model;
-  /** @internal */
   protected attributes: Record<string, any>;
-  /** @internal */
   protected parent?: Node;
-  /** @internal */
   protected children: Node[];
-  /** @internal */
-  protected rect: Rect;
-  /** @internal */
+  /* @observable.ref protected accessor   */rect: Rect;
   protected path: string;
-  /** @internal */
   protected listeners: Map<string, (params: any) => void>;
 
-  /** @internal */
+
   protected constructor(_model: Model) {
     this.model = _model;
     this.attributes = {};
@@ -89,12 +85,12 @@ export abstract class Node {
 
   abstract toJson(): IJsonRowNode | IJsonBorderNode | IJsonTabSetNode | IJsonTabNode | undefined;
 
-  /** @internal */
+
   setId(id: string) {
     this.attributes.id = id;
   }
 
-  /** @internal */
+
   fireEvent(event: string, params: any) {
     // console.log(this._type, " fireEvent " + event + " " + JSON.stringify(params));
     if (this.listeners.has(event)) {
@@ -102,7 +98,7 @@ export abstract class Node {
     }
   }
 
-  /** @internal */
+
   getAttr(name: string) {
     let val = this.attributes[name];
 
@@ -117,7 +113,7 @@ export abstract class Node {
     return val;
   }
 
-  /** @internal */
+
   forEachNode(fn: (node: Node, level: number) => void, level: number) {
     fn(this, level);
     level++;
@@ -126,7 +122,7 @@ export abstract class Node {
     }
   }
 
-  /** @internal */
+
   setPaths(path: string) {
     let i = 0;
 
@@ -151,32 +147,32 @@ export abstract class Node {
     }
   }
 
-  /** @internal */
+
   setParent(parent: Node) {
     this.parent = parent;
   }
 
-  /** @internal */
+
   setRect(rect: Rect) {
     this.rect = rect;
   }
 
-  /** @internal */
+
   setPath(path: string) {
     this.path = path;
   }
 
-  /** @internal */
+
   setWeight(weight: number) {
     this.attributes.weight = weight;
   }
 
-  /** @internal */
+
   setSelected(index: number) {
     this.attributes.selected = index;
   }
 
-  /** @internal */
+
   findDropTargetNode(windowId: string, dragNode: Node & IDraggable, x: number, y: number): DropInfo | undefined {
     let rtn: DropInfo | undefined;
     if (this.rect.contains(x, y)) {
@@ -200,12 +196,12 @@ export abstract class Node {
     return rtn;
   }
 
-  /** @internal */
+
   canDrop(dragNode: Node & IDraggable, x: number, y: number): DropInfo | undefined {
     return undefined;
   }
 
-  /** @internal */
+
   canDockInto(dragNode: Node & IDraggable, dropInfo: DropInfo | undefined): boolean {
     if (dropInfo != null) {
       if (dropInfo.location === DockLocation.CENTER && dropInfo.node.isEnableDrop() === false) {
@@ -229,7 +225,7 @@ export abstract class Node {
     return true;
   }
 
-  /** @internal */
+
   removeChild(childNode: Node) {
     const pos = this.children.indexOf(childNode);
     if (pos !== -1) {
@@ -238,7 +234,7 @@ export abstract class Node {
     return pos;
   }
 
-  /** @internal */
+
   addChild(childNode: Node, pos?: number) {
     if (pos != null) {
       this.children.splice(pos, 0, childNode);
@@ -250,12 +246,12 @@ export abstract class Node {
     return pos;
   }
 
-  /** @internal */
+
   removeAll() {
     this.children = [];
   }
 
-  /** @internal */
+
   styleWithPosition(style?: Record<string, any>) {
     if (style == null) {
       style = {};
@@ -263,19 +259,19 @@ export abstract class Node {
     return this.rect.styleWithPosition(style);
   }
 
-  /** @internal */
+
   isEnableDivide() {
     return true;
   }
 
-  /** @internal */
+
   toAttributeString() {
     return JSON.stringify(this.attributes, undefined, "\t");
   }
 
   // implemented by subclasses
-  /** @internal */
+
   abstract updateAttrs(json: any): void;
-  /** @internal */
+
   abstract getAttributeDefinitions(): AttributeDefinitions;
 }

@@ -37,9 +37,8 @@ export const LayoutUI = obs(function LayoutUI_(p: { layout: CushyLayoutManager }
                layout.currentTabID = layout.currentTab?.getId()
             })
             layout.recordVisit(layout.currentTabSet?.getId() ?? '--', layout.currentTabID ?? '--')
-            layout.perspective.update({
-               layout: model.toJson(),
-            })
+            layout.perspective.update({ layout: model.toJson() })
+            // TODO keep an observable object for properties here
             // layout.saveCurrentPerspectiveAsDefault()
          }}
       />

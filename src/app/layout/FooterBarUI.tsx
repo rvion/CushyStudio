@@ -1,16 +1,15 @@
-import { Button } from '../../csuite/button/Button'
 import { ToggleButtonUI } from '../../csuite/checkbox/InputBoolToggleButtonUI'
 import { Frame, type FrameProps } from '../../csuite/frame/Frame'
-import { IkonOf } from '../../csuite/icons/iconHelpers'
 import { DebugShortcutsFloatingUI } from './DebugShortcutsFloatingUI'
+import { GitVersionInfoUI } from './GitVersionInfoUI'
 
 export const FooterBarUI = obs(function FooterBarUI_(p: FrameProps) {
    const theme = cushy.preferences.theme.zValue
    return (
       <Frame
          border={0}
-         base={theme.appbar ?? { contrast: -0.077 }}
-         tw='line-clamp-1 flex items-center truncate px-1 py-1'
+         base={theme.footerbar ?? theme.appbar ?? { contrast: -0.077 }}
+         tw='line-clamp-1 flex items-center truncate px-1 py-0.5'
          {...p}
       >
          <ToggleButtonUI
@@ -24,55 +23,7 @@ export const FooterBarUI = obs(function FooterBarUI_(p: FrameProps) {
 
          <div tw='flex-1' />
          {cushy.showCommandHistory && <DebugShortcutsFloatingUI />}
-         <Frame // Git/Version info
-            align
-            line
-            base={theme.global.contrast}
-            border={theme.global.border}
-            roundness={theme.global.roundness}
-         >
-            <Button line tw='!px-0'>
-               <Frame
-                  //
-                  tw='pl-1'
-                  line
-                  base={
-                     cushy.updater.behindCount != 0 || cushy.updater.aheadCount != 0
-                        ? { contrast: 0.2, chromaBlend: 25 }
-                        : undefined
-                  }
-               >
-                  <Frame
-                     square
-                     tw='relative h-full w-full flex-1 '
-                     icon={
-                        cushy.updater.hasUpdateAvailable ? IKONS.mdiSourceBranchSync : IKONS.mdiSourceBranch
-                     }
-                  >
-                     {cushy.updater.hasUpdateAvailable && (
-                        <Frame
-                           tw='absolute bottom-0.5 right-0.5 h-1.5 w-1.5'
-                           roundness={'100%'}
-                           dropShadow={theme.global.shadow}
-                           base={{ contrast: 0.5, chromaBlend: 100, hue: 180 }}
-                        />
-                     )}
-                  </Frame>
-                  {(cushy.updater.behindCount != 0 || cushy.updater.aheadCount != 0) && (
-                     <Frame line tw='flex-1 !gap-0'>
-                        {cushy.updater.behindCount}
-                        <IkonOf name={IKONS.mdiArrowDownThick} />
-                        {cushy.updater.aheadCount}
-                        <IkonOf name={IKONS.mdiArrowUpThick} />
-                     </Frame>
-                  )}
-               </Frame>
-               <div>
-                  {cushy.updater.activeRemoteName}/{cushy.updater.activeBranchName}
-               </div>
-               <div tw='pr-1 opacity-70'>{cushy.updater.activeCommitText}</div>
-            </Button>
-         </Frame>
+         <GitVersionInfoUI />
       </Frame>
    )
 })

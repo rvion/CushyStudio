@@ -5,7 +5,13 @@
 
     "eslint.format.enable": true,
 
-    //
+    // make our lives simpler when renaming spreaded components
+   "javascript.preferences.useAliasesForRenames": false,
+   "typescript.preferences.useAliasesForRenames": false,
+
+   // massive perf boost
+   "typescript.preferences.includePackageJsonAutoImports": "off",
+
     "marksToOutline.mark": "#region",
 
     //

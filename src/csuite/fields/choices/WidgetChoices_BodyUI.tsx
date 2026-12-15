@@ -29,15 +29,6 @@ export const WidgetChoices_BodyUI = obs(function WidgetChoices_BodyUI_(p: {
                   Toogle={<WidgetToggleUI field={subField} />}
                />
             )
-            // return (
-            //     <WidgetWithLabelUI //
-            //         justifyLabel={p.justify}
-            //         key={val.branch}
-            //         fieldName={val.branch}
-            //         field={subWidget}
-            //         // label={widget.isSingle ? false : undefined}
-            //     />
-            // )
          })}
       </ListOfFieldsContainerUI>
    )

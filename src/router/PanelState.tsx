@@ -8,7 +8,7 @@ import type { Panel } from './Panel'
 import type { PanelPersistedJSON } from './PanelPersistedJSON'
 import type { PanelName } from './PANELS'
 
-import { makeObservable } from 'mobx'
+import { action, makeObservable, observable } from 'mobx'
 import { useMemo } from 'react'
 
 import { bang } from '../csuite/utils/bang'
@@ -21,11 +21,26 @@ export type PanelURI = string
 export class PanelState<PROPS extends object = any> {
    showHeader: boolean = true
 
+   @observable accessor rect: FL.Rect | undefined
    constructor(
       public flexLayoutTabNode: FL.TabNode | null,
       public uri: PanelURI,
       public def: Panel<PROPS>,
    ) {
+      this.rect = flexLayoutTabNode?.getRect()
+      this.flexLayoutTabNode?.setEventListener(
+         'resize',
+         action(({ rect }) => {
+            console.log(
+               `[🤠] RESIZE`,
+               this.flexLayoutTabNode?.getType(),
+               this.flexLayoutTabNode?.getId(),
+               // this.flexLayoutTabNode?.getRect(),
+               rect,
+            )
+            void (this.rect = rect)
+         }),
+      )
       makeObservable(this, { showHeader: true })
    }
 

@@ -19,6 +19,7 @@ import { GlobalSearchUI } from '../../utils/electron/globalSearchUI'
 import { DnDDragIndicatorUI } from '../../widgets/galleries/dndIndicatorUI'
 import { FavBarUI } from './FavBarUI'
 import { FooterBarUI } from './FooterBarUI'
+import { LeftBar } from './LeftBar'
 import { ProjectUI } from './ProjectUI'
 
 export const CushyUI = obs(function CushyUI_() {
@@ -124,8 +125,10 @@ export const CushyUI = obs(function CushyUI_() {
             <GlobalSearchUI /* Ctrl or Cmd + F: does not work natively on electron; implemented here */ />
             <AppBarUI />
             <div className='flex flex-1 flex-row overflow-auto text-clip'>
-               <FavBarUI />
+               {/* <FavBarUI /> */}
+               <LeftBar />
                <ProjectUI />
+               <FavBarUI />
             </div>
             <FooterBarUI />
          </div>

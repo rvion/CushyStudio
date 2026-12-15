@@ -13,6 +13,7 @@ export type ThemeConf = {
    labelLayout: Z.XSelectOne_<FormGlobalLayoutMode>
    base: Z.Color
    appbar: Z.Maybe<Z.Color>
+   footerbar: Z.Maybe<Z.Color>
    fieldGroups: Z.Group<{
       border: Z.Maybe<Z.Number>
       contrast: Z.Maybe<Z.Number>
@@ -61,6 +62,12 @@ export class Theme extends Field_group<ThemeConf> {
                   default: '#242528',
                }),
                appbar: b
+                  .color({
+                     description: 'color or the app shell (appbar, footer, tabset separator, etc.)',
+                     default: '#313338',
+                  })
+                  .optional(false),
+               footerbar: b
                   .color({
                      description: 'color or the app shell (appbar, footer, tabset separator, etc.)',
                      default: '#313338',

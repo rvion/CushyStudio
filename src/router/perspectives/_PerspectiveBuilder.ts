@@ -1,15 +1,47 @@
 import type { PropsOf } from '../../csuite/types/PropsOf'
 import type * as FL from '../../flexlayout-react'
-import type { IJsonModel } from '../../flexlayout-react'
 import type { PanelPersistedJSON } from '../PanelPersistedJSON'
 import type { PanelName, Panels } from '../PANELS'
 
 import { hashJSONObjectToNumber } from '../../csuite/hashUtils/hash'
 import { getIconAsDataSVG } from '../../csuite/icons/iconStr'
 import { panels } from '../PANELS'
-import { getDefaultPerspective } from './default1.perspective'
+
+type MakeRequire<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>
 
 export class PerspectiveHelper {
+   tabset(p: MakeRequire<FL.IJsonTabSetNode, 'children' | 'id'>): FL.IJsonTabSetNode {
+      return {
+         type: 'tabset',
+         ...p,
+      }
+   }
+   borderTabsetTab<const PN extends PanelName>(p: {
+      id: string
+      panelName: PN
+      props: PropsOf<Panels[PN]['widget']>
+   }): FL.IJsonTabSetNode {
+      return this.borderTabset({
+         id: p.id,
+         children: [
+            this.defineTab({
+               panelName: p.panelName,
+               props: p.props,
+               canClose: false,
+            }),
+         ],
+      })
+   }
+   borderTabset(p: MakeRequire<FL.IJsonTabSetNode, 'children' | 'id'>): FL.IJsonTabSetNode {
+      return {
+         type: 'tabset',
+         enableDrop: false,
+         enableMaximize: false,
+         enableSingleTabStretch: true,
+         ...p,
+      }
+   }
+
    // 🔴 todo: ensure we correctly pass ids there too
    defineTab<const PN extends PanelName>(p: {
       panelName: PN
@@ -47,7 +79,7 @@ export class PerspectiveHelper {
          borderAutoSelectTabWhenClosed: true,
          // tabSetHeaderHeight: 24,
          // tabSetTabStripHeight: 24,
-         tabSetEnableSingleTabStretch: false /* 🔴 */,
+         tabSetEnableSingleTabStretch: true /* 🔴 */,
          // tabSetEnableSingleTabStretch: true,
       }
    }

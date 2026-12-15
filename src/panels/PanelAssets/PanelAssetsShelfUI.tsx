@@ -1,6 +1,5 @@
 import type { PanelAssetsState } from './PanelAssets'
 
-import { useCSuite } from '../../csuite/ctx/useCSuite'
 import { Frame } from '../../csuite/frame/Frame'
 import { BasicShelfUI } from '../../csuite/shelf/ShelfUI'
 
@@ -16,7 +15,7 @@ export const PanelAssetsShelfUI = obs(function PanelAssetsShelfUI_(p: { st: Pane
       >
          <div tw='flex w-full select-none flex-col gap-1.5 p-1.5'>
             Lora DB info and editable data should be here
-            {activeLora ? (
+            {activeLora != null ? (
                <Frame // Kind of useless since the path isn't a full one, but need something here to display for now
                   tw='line-clamp-1 flex w-full select-none truncate whitespace-nowrap p-1'
                   icon={IKONS.mdiFileDocument}

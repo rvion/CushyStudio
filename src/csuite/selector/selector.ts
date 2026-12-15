@@ -171,11 +171,11 @@ export class FieldSelector {
       return fields.length > 0
    }
 
-   run(field: Field | Field[], mode: SelectorMode, ___?: Map<Field, Field>) {
-      if (mode === SelectorMode.MATCH_UPWARDS) return this.runMatch(field, ___)
-      if (mode === SelectorMode.SELECT) return this.runSelect(field, ___)
-      throw new Error(`Unknown mode "${mode}"`)
-   }
+   // run(field: Field | Field[], mode: SelectorMode, ___?: Map<Field, Field>) {
+   //    if (mode === SelectorMode.MATCH_UPWARDS) return this.runMatch(field, ___)
+   //    if (mode === SelectorMode.SELECT) return this.runSelect(field, ___)
+   //    throw new Error(`Unknown mode "${mode}"`)
+   // }
 
    /** returns the roots that given to the selector would select the given fields  */
    runMatch<SCTR extends Selectorable<SCTR>>(field: SCTR | SCTR[], ___?: Map<SCTR, SCTR>): SCTR[] {

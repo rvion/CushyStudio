@@ -1,12 +1,14 @@
-import { Attribute } from "../Attribute";
-import { AttributeDefinitions } from "../AttributeDefinitions";
-import { Rect } from "../Rect";
-import { BorderNode } from "./BorderNode";
-import { IDraggable } from "./IDraggable";
-import { IJsonTabNode } from "./IJsonModel";
-import { Model } from "./Model";
-import { Node } from "./Node";
-import { TabSetNode } from "./TabSetNode";
+import { runInAction } from 'mobx'
+
+import { Attribute } from '../Attribute'
+import { AttributeDefinitions } from '../AttributeDefinitions'
+import { Rect } from '../Rect'
+import { BorderNode } from './BorderNode'
+import { IDraggable } from './IDraggable'
+import { IJsonTabNode } from './IJsonModel'
+import { Model } from './Model'
+import { Node } from './Node'
+import { TabSetNode } from './TabSetNode'
 
 export class TabNode extends Node implements IDraggable {
     static readonly TYPE = "tab";
@@ -212,7 +214,9 @@ export class TabNode extends Node implements IDraggable {
     setRect(rect: Rect) {
         if (!rect.equals(this.rect)) {
             this.fireEvent("resize", {rect});
-            this.rect = rect;
+            runInAction(() => {
+                this.rect = rect;
+            })
         }
     }
 

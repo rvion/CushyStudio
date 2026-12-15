@@ -13,7 +13,7 @@ import { nanoid } from 'nanoid'
 import { simpleBuilder } from '../csuite'
 import { csuiteConfig } from '../csuite/config/configureCsuite'
 import { Field_board } from '../csuite/fields/board/Field_board'
-import { WidgetListExtUI__Timeline } from '../csuite/fields/board/WidgetListExtUI'
+// import { WidgetListExtUI__Timeline } from '../csuite/fields/board/WidgetListExtUI'
 import { Field_color } from '../csuite/fields/color/FieldColor'
 import { simpleShape$ } from '../csuite/fields/core-prefabs/ShapeSchema'
 import { Field_image } from '../csuite/fields/image/FieldImage'
@@ -131,7 +131,7 @@ export class CushySchemaBuilder /* implements IBuilder */ {
       config: Omit<Field_board_config<T>, 'element'> = {},
    ): Z.Board<T> {
       const x = Field_board.schema(simpleBuilder, sub)
-      return x.withConfig({ body: WidgetListExtUI__Timeline, ...config })
+      return x.withConfig({ /* body: WidgetListExtUI__Timeline, */ ...config })
    }
 
    regional<T extends CSchema>(sub: Field_board_config<T>): Z.Board<T> {
