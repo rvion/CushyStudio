@@ -20,7 +20,7 @@
     "main": "./main.js",
     "scripts": {},
     "devDependencies": {
-        "rollup": "^4.13.0",
+        "rollup": "^4.59.0",
         "rollup-plugin-dts": "^6.1.0"
     }
 }
